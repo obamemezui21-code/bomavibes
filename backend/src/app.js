@@ -54,6 +54,7 @@ const { startNewsScheduler } = require("./services/newsService");
 const { startHeadlinesScheduler } = require("./services/headlinesService");
 const { startEphemeralSweepScheduler } = require("./services/ephemeralSweepService");
 const { markLegacyMembers } = require("./services/identityMigration");
+const attendanceRoutes = require("./attendance/routes");
 
 const app = express();
 
@@ -135,6 +136,7 @@ app.use("/api/admin/payments", paymentRoutes.adminRouter);
 app.use("/api/cv", cvRoutes);
 // EDU-CHECK, the homework-analysis assistant: an independent module (src/eduCheck/).
 app.use("/api/edu-check", require("./eduCheck/routes"));
+app.use("/api/school-attendance", attendanceRoutes);
 
 startCallCleanupScheduler();
 startStoryCleanupScheduler();

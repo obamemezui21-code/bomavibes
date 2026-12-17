@@ -56,6 +56,7 @@ const Venues = lazy(() => import('./pages/Venues.jsx'))
 const StudioIA = lazy(() => import('./pages/StudioIA.jsx'))
 const CvBuilder = lazy(() => import('./pages/CvBuilder.jsx'))
 const EduCheck = lazy(() => import('./pages/EduCheck.jsx'))
+const SchoolAttendance = lazy(() => import('./pages/SchoolAttendance.jsx'))
 const Cine = lazy(() => import('./pages/Cine.jsx'))
 const Ngori = lazy(() => import('./pages/Ngori.jsx'))
 const NgoriRun = lazy(() => import('./pages/NgoriRun.jsx'))
@@ -171,6 +172,7 @@ function App() {
           <Route path="/securite" element={<Safety />} />
           <Route path="/tarifs" element={<Pricing />} />
           <Route path="/welcome" element={<Welcome />} />
+          <Route path="/ecole" element={<SchoolAttendance />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
           <Route path="/auth/action" element={<AuthAction />} />

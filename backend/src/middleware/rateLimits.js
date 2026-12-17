@@ -86,8 +86,9 @@ const cvLimiter = limiter({
 });
 
 module.exports = {
-    // The helper itself, for a module's own limits (eduCheck/routes.js).
+    // Helpers for module-specific limits.
     limiter,
+    ipKeyGenerator,
     apiLimiter,
     ngoriRunLimiter,
     cvLimiter,

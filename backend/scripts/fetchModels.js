@@ -11,6 +11,18 @@ const MODELS_DIR = path.join(__dirname, "..", "models");
 
 const MODELS = [
   {
+    // YuNet face detector (MIT, OpenCV Zoo); provides the five landmarks SFace needs.
+    file: "attendance-face-detector-yunet.onnx",
+    url: "https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx",
+    sha256: "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+  },
+  {
+    // SFace face-recognition model (Apache-2.0, OpenCV Zoo), quantized for CPU inference.
+    file: "attendance-face-recognition-sface-int8.onnx",
+    url: "https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_recognition_sface/face_recognition_sface_2021dec_int8.onnx",
+    sha256: "2b0e941e6f16cc048c20aee0c8e31f569118f65d702914540f7bfdc14048d78a",
+  },
+  {
     // CLIP ViT-B/32 image encoder, int8 (MIT licence, via Xenova on Hugging Face).
     file: "clip-vision-q8.onnx",
     url: "https://huggingface.co/Xenova/clip-vit-base-patch32/resolve/d15189d7028b43f1d3e65039190477f6af591c2a/onnx/vision_model_quantized.onnx",

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Briefcase, ChevronRight, Clapperboard, FileSearch, FileText, Gamepad2, Globe, GraduationCap, Heart, MapPin, Search, Sparkles, Ticket } from 'lucide-react'
+import { Briefcase, ChevronRight, Clapperboard, ClipboardList, FileSearch, FileText, Gamepad2, Globe, GraduationCap, Heart, MapPin, Search, Sparkles, Ticket } from 'lucide-react'
 import { GAMES } from '../lib/games.js'
 import { cancelEventTicket, fetchMyTickets, fetchPublishedEvents, reserveEventTicket } from '../firebase/events.js'
 import { useAuth } from '../context/AuthContext.jsx'
@@ -66,6 +66,13 @@ const CATEGORY_CARDS = [
         description: 'Vérification des devoirs : IA, sources, qualité',
         icon: FileSearch,
         tint: 'bg-sky-500/15 text-sky-500',
+      },
+      {
+        to: '/ecole',
+        label: 'Présences scolaires',
+        description: 'Appel de classe par QR, pointage manuel et comparaison faciale facultative',
+        icon: ClipboardList,
+        tint: 'bg-emerald-500/15 text-emerald-600',
       },
     ],
   },
