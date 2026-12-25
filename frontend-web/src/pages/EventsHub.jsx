@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Briefcase, ChevronRight, Clapperboard, ClipboardList, FileSearch, FileText, Gamepad2, Globe, GraduationCap, Heart, MapPin, Search, Sparkles, Ticket } from 'lucide-react'
+import { Briefcase, Calculator, ChevronRight, Clapperboard, ClipboardList, FileSearch, FileText, Gamepad2, Globe, GraduationCap, Heart, MapPin, Search, Sparkles, Ticket } from 'lucide-react'
 import { GAMES } from '../lib/games.js'
 import { cancelEventTicket, fetchMyTickets, fetchPublishedEvents, reserveEventTicket } from '../firebase/events.js'
 import { useAuth } from '../context/AuthContext.jsx'
@@ -72,6 +72,13 @@ const CATEGORY_CARDS = [
         label: 'Présences scolaires',
         description: 'Appel de classe par QR, pointage manuel et comparaison faciale facultative',
         icon: ClipboardList,
+        tint: 'bg-emerald-500/15 text-emerald-600',
+      },
+      {
+        to: '/defi-fiscal',
+        label: 'Défi Fiscal',
+        description: 'Teste tes connaissances en fiscalité et gestion de la paie au Gabon',
+        icon: Calculator,
         tint: 'bg-emerald-500/15 text-emerald-600',
       },
     ],

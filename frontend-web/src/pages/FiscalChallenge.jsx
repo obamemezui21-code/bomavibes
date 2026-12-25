@@ -235,7 +235,7 @@ function FiscalChallenge() {
                     <li className="flex gap-2"><CircleHelp size={17} className="shrink-0 text-emerald-600" /> Les questions peuvent être à choix unique, choix multiples, vrai/faux ou calcul.</li>
                   </ul>
                   <div className="mt-5 rounded-2xl bg-amber-500/10 p-3 text-xs leading-5 text-ink-soft/80">
-                    Les réponses et taux suivent le document pédagogique fourni. Ils ne constituent pas une confirmation de la réglementation actuellement applicable.
+                    Ce jeu est pédagogique : les taux et règles présentés ne garantissent pas leur conformité à la réglementation actuellement en vigueur au Gabon.
                   </div>
                   <p className="mt-4 text-sm text-ink-soft/70">Ton meilleur score à ce niveau : <strong className="text-ink">{bestScore || 0}/100</strong></p>
                   <button
@@ -328,7 +328,7 @@ function FiscalChallenge() {
                     </button>
                   )}
                   <p className="mt-3 text-center text-xs text-ink-soft/55">
-                    Source : {run.question.sourceReference}
+                    Référence pédagogique : {run.question.sourceReference}
                   </p>
                 </div>
               </motion.section>
@@ -443,7 +443,7 @@ function HistoryPanel({ history }) {
 function SourceNotice() {
   return (
     <p className="mt-5 rounded-2xl bg-amber-500/10 p-3 text-xs leading-5 text-ink-soft/70">
-      Contenu pédagogique transmis par le porteur du projet. Les taux et règles repris ne certifient pas la réglementation gabonaise actuellement en vigueur ; vérifie les sources officielles avant tout usage professionnel.
+      Contenu pédagogique du Défi Fiscal BomaVibes. Les taux et règles présentés ne certifient pas la réglementation gabonaise actuellement en vigueur ; vérifie les sources officielles avant tout usage professionnel.
     </p>
   )
 }

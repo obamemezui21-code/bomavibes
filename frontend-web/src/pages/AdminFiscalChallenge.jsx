@@ -60,7 +60,7 @@ function AdminFiscalChallenge() {
       </header>
 
       <div className="mt-5 rounded-2xl border border-amber-500/20 bg-amber-500/10 p-4 text-sm leading-6 text-ink-soft/80">
-        Les taux et règles sont issus du document pédagogique fourni et ne certifient pas leur actualité légale. Pour enregistrer une modification, incrémente la version de contenu. Ne retire pas les champs <code className="font-mono text-xs">sourceReference</code>, <code className="font-mono text-xs">explanation</code> ou <code className="font-mono text-xs">correctOptionIds</code>.
+        Les taux et règles de cette banque sont donnés à titre pédagogique et ne certifient pas leur actualité légale. Pour enregistrer une modification, incrémente la version de contenu. Ne retire pas les champs <code className="font-mono text-xs">sourceReference</code>, <code className="font-mono text-xs">explanation</code> ou <code className="font-mono text-xs">correctOptionIds</code>.
       </div>
 
       {error && (
