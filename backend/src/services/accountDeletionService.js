@@ -86,6 +86,20 @@ async function batchDeleteAll(refs) {
     }
 }
 
+async function deleteFiscalChallengeData(uid) {
+    const [runs, history] = await Promise.all([
+        db.collection("fiscalChallengeRuns").where("uid", "==", uid).get(),
+        db.collection("fiscalChallengeHistory").doc(uid).collection("runs").get(),
+    ]);
+    await batchDeleteAll([...runs.docs, ...history.docs].map((doc) => doc.ref));
+    await Promise.all([
+        db.collection("fiscalChallengeStats").doc(uid).delete(),
+        db.collection("fiscalChallengeLeaderboard").doc("beginner").collection("entries").doc(uid).delete(),
+        db.collection("fiscalChallengeLeaderboard").doc("intermediate").collection("entries").doc(uid).delete(),
+        db.collection("fiscalChallengeHistory").doc(uid).delete(),
+    ]);
+}
+
 // Leaves their conversations to the other members (leaveConversations
 // above), erases swipes/profile/uploaded files and the Firebase Auth account, then replaces users/{uid} with a bare
 // {deleted, deletedAt, email} tombstone (overwritten, not merged — every
@@ -94,6 +108,7 @@ async function batchDeleteAll(refs) {
 // sign up again immediately.
 async function eraseAccount(uid) {
     await leaveConversations(uid);
+    await deleteFiscalChallengeData(uid);
 
     // Their conversation with themselves (notes, photos… kept for later).
     const selfChatRef = db.collection("selfChats").doc(uid);
@@ -159,4 +174,4 @@ async function eraseAccount(uid) {
     await admin.auth().deleteUser(uid);
 }
 
-module.exports = { eraseAccount, leaveConversations, strippedMessage };
+module.exports = { eraseAccount, leaveConversations, strippedMessage, deleteFiscalChallengeData };

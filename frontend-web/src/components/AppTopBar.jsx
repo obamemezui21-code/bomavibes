@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Bell, LayoutGrid, Menu, Moon, Settings, ShieldCheck, Sun, X } from 'lucide-react'
+import { Bell, Gamepad2, LayoutGrid, Menu, Moon, Settings, ShieldCheck, Sun, X } from 'lucide-react'
 import { useAuth } from '../context/AuthContext.jsx'
 import { useTheme } from '../context/ThemeContext.jsx'
 import { useConversations } from '../context/ConversationsContext.jsx'
@@ -55,8 +55,7 @@ function AppTopBar({ sidebarOpen, onToggleSidebar }) {
     ...(isAdmin
       ? [{ to: '/admin', label: 'Administration', icon: ShieldCheck, tint: 'bg-violet-500/15 text-violet-500 hover:bg-violet-500/25' }]
       : []),
-    // Coins Chics, Ciné & Séries, Studio IA and the games are reached from
-    // the salons of the Salons page.
+    { to: '/jeux', label: 'Jeux', icon: Gamepad2, tint: 'bg-violet-500/15 text-violet-500 hover:bg-violet-500/25' },
     { to: '/events', label: 'Salons', icon: LayoutGrid, tint: 'bg-mint-500/15 text-mint-500 hover:bg-mint-500/25' },
   ]
 

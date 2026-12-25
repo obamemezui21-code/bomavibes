@@ -689,5 +689,27 @@ service cloud.firestore {
       allow update: if isAdmin() && request.resource.data.uploadedBy == resource.data.uploadedBy;
       allow delete: if isAdmin();
     }
+
+    // Fiscal Challenge scores, answers, stats and leaderboard entries are
+    // created and read only through the authenticated backend API.
+    match /fiscalChallengeRuns/{runId} {
+      allow read, write: if false;
+    }
+
+    match /fiscalChallengeStats/{uid} {
+      allow read, write: if false;
+    }
+
+    match /fiscalChallengeContent/{contentId} {
+      allow read, write: if false;
+    }
+
+    match /fiscalChallengeHistory/{uid}/runs/{runId} {
+      allow read, write: if false;
+    }
+
+    match /fiscalChallengeLeaderboard/{level}/entries/{uid} {
+      allow read, write: if false;
+    }
   }
 }

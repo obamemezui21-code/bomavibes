@@ -65,6 +65,29 @@ Google Cloud Console › IAM, donner le rôle **Firebase Rules Admin** au
 compte `firebase-adminsdk-…@bomavibes-cd139.iam.gserviceaccount.com`, ou
 publier à la main dans la console Firebase (Firestore Database › Règles).
 
+## Mini-jeu Défi Fiscal
+
+Le jeu utilise l'API authentifiée `/api/fiscal-challenge`; les réponses
+correctes et les documents de résultats ne sont jamais accessibles
+directement depuis le client Firestore. La banque administrable est stockée
+dans `fiscalChallengeContent/active` après sa première sauvegarde. Les
+résultats utilisent `fiscalChallengeRuns`, `fiscalChallengeStats`,
+`fiscalChallengeHistory/{uid}/runs` et
+`fiscalChallengeLeaderboard/{niveau}/entries`. Les règles Firestore refusent
+la lecture et l'écriture client sur ces collections.
+
+La mise en ligne nécessite le backend (API et autorisations d'édition), les
+règles Firestore et le frontend. Le script `deploy.sh` publie les règles,
+redémarre l'API puis construit le frontend. Il n'y a pas de migration ni de
+suppression de données à effectuer. Le déploiement automatique surveille
+`main` : ne pousse pas cette branche sur `main` sans autorisation explicite.
+
+Tests ciblés du jeu :
+
+```bash
+cd backend && node --test src/services/fiscalChallengeService.test.js src/controllers/fiscalChallengeController.test.js src/services/accountDeletionService.test.js
+```
+
 ### Tester les règles avant de les publier
 
 `frontend-web/rules-tests/` vérifie les règles dans l'émulateur Firestore

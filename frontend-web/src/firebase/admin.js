@@ -85,6 +85,17 @@ export function fetchAdminContentItem(type, id) {
   return authedFetch(`/api/admin/content/${type}/${id}`)
 }
 
+export function fetchFiscalChallengeQuestionBank() {
+  return authedFetch('/api/fiscal-challenge/admin/content')
+}
+
+export function saveFiscalChallengeQuestionBank(content) {
+  return authedFetch('/api/fiscal-challenge/admin/content', {
+    method: 'PUT',
+    body: JSON.stringify(content),
+  })
+}
+
 export function createAdminContentItem(type, data) {
   return authedFetch(`/api/admin/content/${type}`, { method: 'POST', body: JSON.stringify(data) })
 }

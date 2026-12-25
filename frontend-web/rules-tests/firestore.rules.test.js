@@ -430,3 +430,19 @@ describe('video posts', () => {
     await assertFails(addDoc(collection(as('bob'), 'posts'), video({ duration: 300 })))
   })
 })
+
+describe('Fiscal Challenge data', () => {
+  it('keeps game runs, XP stats, history and leaderboard inaccessible to clients', async () => {
+    const db = as('alice')
+    await assertFails(getDoc(doc(db, 'fiscalChallengeContent/active')))
+    await assertFails(setDoc(doc(db, 'fiscalChallengeContent/active'), { questions: [] }))
+    await assertFails(getDoc(doc(db, 'fiscalChallengeRuns/run-1')))
+    await assertFails(setDoc(doc(db, 'fiscalChallengeRuns/run-1'), { score: 100 }))
+    await assertFails(getDoc(doc(db, 'fiscalChallengeStats/alice')))
+    await assertFails(setDoc(doc(db, 'fiscalChallengeStats/alice'), { totalXp: 1000 }))
+    await assertFails(getDoc(doc(db, 'fiscalChallengeHistory/alice/runs/run-1')))
+    await assertFails(setDoc(doc(db, 'fiscalChallengeHistory/alice/runs/run-1'), { score: 100 }))
+    await assertFails(getDoc(doc(db, 'fiscalChallengeLeaderboard/beginner/entries/alice')))
+    await assertFails(setDoc(doc(db, 'fiscalChallengeLeaderboard/beginner/entries/alice'), { bestScore: 100 }))
+  })
+})

@@ -70,6 +70,7 @@ const ChantierBoma = lazy(() => import('./pages/ChantierBoma.jsx'))
 const MotDuJour = lazy(() => import('./pages/MotDuJour.jsx'))
 const VibeCheck = lazy(() => import('./pages/VibeCheck.jsx'))
 const Games = lazy(() => import('./pages/Games.jsx'))
+const FiscalChallenge = lazy(() => import('./pages/FiscalChallenge.jsx'))
 const AdminMusic = lazy(() => import('./pages/AdminMusic.jsx'))
 const AdminOverview = lazy(() => import('./pages/AdminOverview.jsx'))
 const AdminReports = lazy(() => import('./pages/AdminReports.jsx'))
@@ -80,6 +81,7 @@ const AdminUsersDirectory = lazy(() => import('./pages/AdminUsersDirectory.jsx')
 const AdminLogs = lazy(() => import('./pages/AdminLogs.jsx'))
 const AdminPayments = lazy(() => import('./pages/AdminPayments.jsx'))
 const AdminContent = lazy(() => import('./pages/AdminContent.jsx'))
+const AdminFiscalChallenge = lazy(() => import('./pages/AdminFiscalChallenge.jsx'))
 const AdminNotifications = lazy(() => import('./pages/AdminNotifications.jsx'))
 const AdminAiPartners = lazy(() => import('./pages/AdminAiPartners.jsx'))
 const AdminMedia = lazy(() => import('./pages/AdminMedia.jsx'))
@@ -233,6 +235,7 @@ function App() {
             <Route path="/lives/:liveId" element={<LiveRoom />} />
             <Route path="/ngori" element={<Ngori />} />
             <Route path="/jeux" element={<Games />} />
+            <Route path="/defi-fiscal" element={<FiscalChallenge />} />
             <Route path="/ngori-run" element={<NgoriRun />} />
             <Route path="/moto-boma" element={<MotoBoma />} />
             <Route path="/commando-okoume" element={<CommandoOkoume />} />
@@ -336,6 +339,14 @@ function App() {
                 element={
                   <RequireRole check={hasContentAccess}>
                     <AdminContent />
+                  </RequireRole>
+                }
+              />
+              <Route
+                path="fiscal-challenge"
+                element={
+                  <RequireRole check={hasContentAccess}>
+                    <AdminFiscalChallenge />
                   </RequireRole>
                 }
               />

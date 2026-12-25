@@ -76,6 +76,13 @@ const ngoriRunLimiter = limiter({
     keyGenerator: (req) => `uid:${req.firebaseUser.uid}`,
 });
 
+const fiscalChallengeLimiter = limiter({
+    windowMs: 10 * MINUTE,
+    limit: 120,
+    message: "Trop de réponses envoyées, réessayez dans quelques minutes.",
+    keyGenerator: (req) => `uid:${req.firebaseUser.uid}`,
+});
+
 // CV PNPE — per account. The page asks every 3 s while a CV is being
 // written; the AI itself is capped per day in cvController.js.
 const cvLimiter = limiter({
@@ -91,6 +98,7 @@ module.exports = {
     ipKeyGenerator,
     apiLimiter,
     ngoriRunLimiter,
+    fiscalChallengeLimiter,
     cvLimiter,
     registerLimiter,
     passwordResetIpLimiter,

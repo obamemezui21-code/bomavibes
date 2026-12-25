@@ -29,11 +29,13 @@ function docRef(p) {
         id: p.split("/").at(-1),
         collection: (name) => collectionRef(`${p}/${name}`),
         update: async (patch) => store.set(p, applyUpdate(store.get(p), patch)),
+        delete: async () => store.delete(p),
     };
 }
 
 function collectionRef(p, filters = []) {
     return {
+        doc: (id) => docRef(`${p}/${id}`),
         where: (field, op, value) => collectionRef(p, [...filters, [field, op, value]]),
         get: async () => {
             const docs = [...store.entries()]
@@ -63,7 +65,7 @@ const fakeAdmin = {
 require.cache[require.resolve("../config/firebaseAdmin")] = { id: "fake", filename: "fake", loaded: true, exports: fakeAdmin };
 require.cache[path.resolve(__dirname, "../controllers/verificationController.js")] = { id: "fake-v", filename: "fake-v", loaded: true, exports: { removeVerificationFiles: () => {} } };
 
-const { leaveConversations } = require("./accountDeletionService");
+const { leaveConversations, deleteFiscalChallengeData } = require("./accountDeletionService");
 
 test("deleting an account leaves the conversation to the other member", async () => {
     store.clear();
@@ -103,4 +105,25 @@ test("a conversation both members have left is deleted", async () => {
     assert.equal(store.has("matches/a_b"), false);
     assert.equal(store.has("matches/a_b/messages/1"), false);
     assert.deepEqual(store.get("matches/a_c").deletedUsers, ["a"]);
+});
+
+test("deleting an account removes its Fiscal Challenge answers, history, stats and leaderboard entries", async () => {
+    store.clear();
+    store.set("fiscalChallengeRuns/run-a", { uid: "a", responses: [{ answer: "private" }] });
+    store.set("fiscalChallengeRuns/run-b", { uid: "b", responses: [] });
+    store.set("fiscalChallengeHistory/a/runs/run-a", { score: 100 });
+    store.set("fiscalChallengeHistory/b/runs/run-b", { score: 90 });
+    store.set("fiscalChallengeStats/a", { totalXp: 100 });
+    store.set("fiscalChallengeLeaderboard/beginner/entries/a", { displayName: "A" });
+    store.set("fiscalChallengeLeaderboard/intermediate/entries/a", { displayName: "A" });
+
+    await deleteFiscalChallengeData("a");
+
+    assert.equal(store.has("fiscalChallengeRuns/run-a"), false);
+    assert.equal(store.has("fiscalChallengeHistory/a/runs/run-a"), false);
+    assert.equal(store.has("fiscalChallengeStats/a"), false);
+    assert.equal(store.has("fiscalChallengeLeaderboard/beginner/entries/a"), false);
+    assert.equal(store.has("fiscalChallengeLeaderboard/intermediate/entries/a"), false);
+    assert.equal(store.has("fiscalChallengeRuns/run-b"), true);
+    assert.equal(store.has("fiscalChallengeHistory/b/runs/run-b"), true);
 });

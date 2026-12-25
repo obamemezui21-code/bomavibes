@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
-import { Clock, Compass, Heart, ImageUp, MessageCircle, Newspaper, Settings, Ticket } from 'lucide-react'
+import { Clock, Compass, Gamepad2, Heart, ImageUp, MessageCircle, Newspaper, Settings, Ticket } from 'lucide-react'
 import { useAuth } from '../context/AuthContext.jsx'
 import { useConversations } from '../context/ConversationsContext.jsx'
 import { useIdentity } from '../context/IdentityContext.jsx'
@@ -48,6 +48,7 @@ function useNavItems() {
     { to: '/matches', label: t('nav.matches'), icon: Heart, badge: newMatchesCount },
     { to: '/chat', label: t('nav.messages'), icon: MessageCircle, badge: unreadMessagesCount },
     { to: '/events', label: t('nav.events'), icon: Ticket },
+    { to: '/jeux', label: 'Jeux', icon: Gamepad2 },
   ]
 }
 
