@@ -19,6 +19,9 @@ test("the official bank contains exactly ten versioned questions per level", () 
         assert.equal(questions.length, QUESTIONS_PER_LEVEL);
         assert.equal(new Set(questions.map((question) => question.id)).size, QUESTIONS_PER_LEVEL);
         assert.ok(questions.every((question) => question.contentVersion && question.sourceReference));
+        assert.ok(questions.every((question) => !/document pédagogique|selon le document|dans le document/i.test(
+            `${question.prompt} ${question.explanation} ${question.sourceReference}`,
+        )));
     }
     assert.equal(new Set(FISCAL_CHALLENGE_QUESTIONS.map((question) => question.id)).size, 20);
 });

@@ -1,6 +1,6 @@
-const CONTENT_VERSION = "2026-12-25.1";
+const CONTENT_VERSION = "2026-12-25.2";
 const SOURCE_REFERENCE =
-    "Document pédagogique de référence sur la fiscalité et la paie au Gabon, transmis par le porteur du projet (référence bibliographique détaillée non fournie).";
+    "Banque pédagogique du Défi Fiscal BomaVibes ; règles et taux présentés à titre indicatif.";
 
 function option(id, text) {
     return { id, text };
@@ -27,12 +27,12 @@ const FISCAL_CHALLENGE_QUESTIONS = [
         option("c", "Le montant versé uniquement par l’employeur."),
         option("d", "Le salaire net augmenté des primes."),
     ], ["a"], "Le salaire brut est présenté avant la déduction des retenues salariales."),
-    question("beginner-02", "beginner", "single", "Quel est le taux CNSS salarial utilisé dans le document ?", [
+    question("beginner-02", "beginner", "single", "Quel taux CNSS salarial est retenu dans ce quiz ?", [
         option("a", "2 %."),
         option("b", "5 %."),
         option("c", "9 %."),
         option("d", "10 %."),
-    ], ["b"], "Le document pédagogique fourni utilise un taux CNSS salarial de 5 %."),
+    ], ["b"], "Le taux CNSS salarial retenu dans ce quiz est de 5 %."),
     question("beginner-03", "beginner", "calculation", "Quelle retenue CNAMGS obtient-on sur 574 200 FCFA à 2 % ?", [
         option("a", "5 742 FCFA."),
         option("b", "11 484 FCFA."),
@@ -50,31 +50,31 @@ const FISCAL_CHALLENGE_QUESTIONS = [
         option("b", "Sur la totalité du revenu, dès le premier franc."),
         option("c", "Uniquement sur les 150 000 premiers FCFA."),
         option("d", "Sur la part patronale uniquement."),
-    ], ["a"], "Dans le document pédagogique étudié, la franchise est de 150 000 FCFA : le calcul porte sur la partie qui la dépasse."),
+    ], ["a"], "Pour cette question, la franchise retenue est de 150 000 FCFA : le calcul porte sur la partie qui la dépasse."),
     question("beginner-06", "beginner", "multiple", "Quelles sont les fonctions de la CNSS ?", [
         option("a", "Les retraites."),
         option("b", "Les allocations familiales."),
         option("c", "Les accidents du travail."),
         option("d", "La fixation des salaires du secteur privé."),
-    ], ["a", "b", "c"], "Les trois fonctions citées dans le document sont les retraites, les allocations familiales et les accidents du travail."),
+    ], ["a", "b", "c"], "Les fonctions présentées ici sont les retraites, les allocations familiales et les accidents du travail."),
     question("beginner-07", "beginner", "single", "À quoi sert l’abattement fiscal de 20 % ?", [
         option("a", "À réduire la base imposable."),
         option("b", "À augmenter le salaire brut."),
         option("c", "À calculer les jours de congé."),
         option("d", "À remplacer les cotisations patronales."),
     ], ["a"], "Un abattement de 20 % diminue la base utilisée pour le calcul de l’impôt, selon l’exercice pédagogique."),
-    question("beginner-08", "beginner", "single", "Selon le document, l’indemnité de licenciement est-elle taxée ?", [
+    question("beginner-08", "beginner", "single", "Dans ce quiz, l’indemnité de licenciement est-elle considérée imposable ?", [
         option("a", "Oui, dans tous les cas."),
         option("b", "Non."),
         option("c", "Seulement si le salarié a des enfants."),
         option("d", "Elle est toujours traitée comme un salaire ordinaire."),
-    ], ["b"], "La réponse suit le document de référence fourni pour ce jeu ; elle ne certifie pas le traitement fiscal actuellement applicable."),
+    ], ["b"], "Pour cette question, la réponse attendue est non. Cela ne confirme pas le traitement fiscal actuellement applicable."),
     question("beginner-09", "beginner", "single", "Combien de parts possède un salarié marié sans enfant ?", [
         option("a", "1 part."),
         option("b", "2 parts."),
         option("c", "2,5 parts."),
         option("d", "3 parts."),
-    ], ["b"], "Le document pédagogique attribue 2 parts à la situation décrite."),
+    ], ["b"], "Le calcul proposé dans ce quiz attribue 2 parts à la situation décrite."),
     question("beginner-10", "beginner", "single", "À quoi sert le journal de calcul ?", [
         option("a", "À enregistrer les calculs et leurs justifications."),
         option("b", "À remplacer les pièces justificatives du salarié."),
@@ -93,11 +93,11 @@ const FISCAL_CHALLENGE_QUESTIONS = [
         option("c", "La date d’embauche."),
         option("d", "La couleur préférée."),
         option("e", "Le montant de ses achats personnels."),
-    ], ["a", "b", "c"], "Les informations retenues par le document sont le numéro CNSS, la situation matrimoniale et la date d’embauche."),
+    ], ["a", "b", "c"], "Les informations retenues ici sont le numéro CNSS, la situation matrimoniale et la date d’embauche."),
     question("intermediate-03", "intermediate", "true_false", "Les allocations familiales sont-elles associées à la CNSS ?", [
         option("true", "Vrai."),
         option("false", "Faux."),
-    ], ["true"], "Le document pédagogique associe les allocations familiales aux fonctions de la CNSS."),
+    ], ["true"], "Dans ce quiz, les allocations familiales font partie des fonctions associées à la CNSS."),
     question("intermediate-04", "intermediate", "calculation", "Quel est le montant de la CNSS sur une base de 400 000 FCFA à 5 % ?", [
         option("a", "2 000 FCFA."),
         option("b", "5 000 FCFA."),
@@ -109,11 +109,11 @@ const FISCAL_CHALLENGE_QUESTIONS = [
         option("b", "Gérer les allocations de retraite."),
         option("c", "Fixer les salaires de chaque entreprise."),
         option("d", "Tenir le journal de calcul de la paie."),
-    ], ["a"], "La fonction indiquée dans la question et le document est la couverture maladie et l’accès aux soins."),
+    ], ["a"], "La CNAMGS a pour rôle principal la couverture maladie et l’accès aux soins."),
     question("intermediate-06", "intermediate", "true_false", "L’indemnité de licenciement et le salaire ordinaire ont-ils nécessairement le même traitement fiscal ?", [
         option("true", "Vrai."),
         option("false", "Faux."),
-    ], ["false"], "Ils n’ont pas nécessairement le même traitement selon le document pédagogique. Vérifier la règle applicable avant tout usage réel."),
+    ], ["false"], "Leur traitement fiscal peut différer. Vérifie les règles officielles avant de les appliquer à un cas réel."),
     question("intermediate-07", "intermediate", "calculation", "Quelle est la base imposable après un abattement de 20 % sur 500 000 FCFA ?", [
         option("a", "100 000 FCFA."),
         option("b", "400 000 FCFA."),
