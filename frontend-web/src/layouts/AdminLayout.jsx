@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom'
-import { BadgeCheck, Bell, Calendar, ClipboardList, FileText, HelpCircle, Image as ImageIcon, Images, LayoutDashboard, MapPin, Music, Newspaper, Settings as SettingsIcon, ShieldAlert, Sparkles, Users, UsersRound, Wallet } from 'lucide-react'
+import { BadgeCheck, Bell, Calendar, Calculator, ClipboardList, FileText, HelpCircle, Image as ImageIcon, Images, LayoutDashboard, MapPin, Music, Newspaper, Settings as SettingsIcon, ShieldAlert, Sparkles, Users, UsersRound, Wallet } from 'lucide-react'
 import { useAuth } from '../context/AuthContext.jsx'
 import { ROLES, hasAdminAccess, hasContentAccess, hasFullAdminAccess, hasModerationAccess, isSuperAdmin } from '../lib/roles.js'
 
@@ -52,6 +52,7 @@ function buildTabs(role) {
   if (hasContentAccess(role)) tabs.push({ to: '/admin/content/banners', label: 'Bannières', icon: ImageIcon, color: C.orange })
   if (hasContentAccess(role)) tabs.push({ to: '/admin/content/events', label: 'Événements', icon: Calendar, color: C.rose })
   if (hasContentAccess(role)) tabs.push({ to: '/admin/content/venues', label: 'Coins Chics', icon: MapPin, color: C.green })
+  if (hasContentAccess(role)) tabs.push({ to: '/admin/fiscal-challenge', label: 'Défi Fiscal', icon: Calculator, color: C.emerald })
   if (hasContentAccess(role)) tabs.push({ to: '/admin/media', label: 'Médiathèque', icon: Images, color: C.lime })
   if (hasFullAdminAccess(role)) tabs.push({ to: '/admin/logs', label: "Journal d'activité", icon: ClipboardList, color: C.slate })
   if (isSuperAdmin(role)) tabs.push({ to: '/admin/users', label: 'Administrateurs', icon: Users, color: C.indigo })

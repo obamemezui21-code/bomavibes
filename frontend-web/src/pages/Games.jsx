@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowLeft, Gamepad2, Play, Send } from 'lucide-react'
+import { ArrowLeft, Calculator, Gamepad2, Play, Send } from 'lucide-react'
 import { useAuth } from '../context/AuthContext.jsx'
 import { GAMES } from '../lib/games.js'
 import NgoriCoin from '../components/NgoriCoin.jsx'
@@ -33,6 +33,36 @@ function Games() {
       </div>
 
       <div className="mx-auto max-w-lg px-4 pt-5">
+        <motion.button
+          type="button"
+          onClick={() => navigate('/defi-fiscal')}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          whileTap={{ scale: 0.985 }}
+          className="relative mb-4 block w-full overflow-hidden rounded-[28px] bg-gradient-to-br from-emerald-950 via-emerald-800 to-teal-600 p-5 text-left text-white shadow-xl shadow-emerald-950/20"
+        >
+          <div className="pointer-events-none absolute -right-8 -top-10 h-40 w-40 rounded-full bg-lime-300/15 blur-2xl" />
+          <div className="relative flex items-start gap-4">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-lime-200">
+              <Calculator size={24} />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-lime-200">Fiscalité et paie au Gabon</p>
+              <h2 className="mt-1 font-display text-2xl font-black">DÉFI FISCAL</h2>
+              <p className="mt-2 text-sm text-white/80">
+                Teste tes connaissances en fiscalité et gestion de la paie au Gabon.
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
+                <span className="rounded-full bg-white/15 px-3 py-1">Débutant · 10 questions</span>
+                <span className="rounded-full bg-white/15 px-3 py-1">Intermédiaire · 10 questions</span>
+              </div>
+            </div>
+          </div>
+          <span className="relative mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-white py-3 font-display text-sm font-black tracking-wide text-emerald-950">
+            <Play size={16} fill="currentColor" /> JOUER
+          </span>
+        </motion.button>
+
         <div className="flex items-center gap-3 rounded-2xl bg-surface p-4">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-violet-500/12 text-violet-600">
             <Gamepad2 size={22} />
